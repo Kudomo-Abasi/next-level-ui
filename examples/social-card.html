@@ -15,25 +15,21 @@
   html,body{width:1200px;height:1500px;overflow:hidden}
   body{
     font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;
-    background:
-      radial-gradient(760px 420px at 96% -6%,#e8f6cf 0%,rgba(232,246,207,0) 62%),
-      radial-gradient(680px 400px at -4% 106%,#dcebdd 0%,rgba(220,235,221,0) 58%),
-      #eff1ef;
+    background:#ebecec;
     color:var(--ink);-webkit-font-smoothing:antialiased;
     padding:34px 36px 0;display:flex;flex-direction:column;
   }
-  header{flex:none;padding:2px 4px 20px}
+  header{flex:none;padding:2px 4px 0}
   .kicker{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#37520f}
   .kicker i{display:block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(198,240,90,.35)}
-  h1{font-size:37px;font-weight:600;line-height:1.1;letter-spacing:-.035em;margin-top:12px;max-width:23ch}
+  h1{font-size:38px;font-weight:600;line-height:1.08;letter-spacing:-.035em;margin-top:12px;max-width:24ch}
   h1 em{font-style:normal;color:var(--accent)}
-  header p{font-size:14.5px;color:var(--muted);margin-top:10px;max-width:72ch;line-height:1.45}
+  header p{font-size:15px;color:var(--muted);margin-top:10px;max-width:74ch;line-height:1.45}
 
-  .grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:24px 26px;min-height:0}
-  .cell{border-radius:16px;overflow:hidden;background:transparent;position:relative;display:grid;place-items:center}
-  .cell img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;mix-blend-mode:multiply}
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:8px 0 0}
+  .stage img{display:block;width:1080px;height:auto;mix-blend-mode:normal}
 
-  footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 4px 22px;font-size:13px;color:var(--body)}
+  footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 4px 22px;font-size:13px;color:var(--body)}
   footer b{font-weight:600;color:var(--ink)}
   footer .tag{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
   footer .tag svg{width:13px;height:13px;color:var(--accent)}
@@ -43,19 +39,16 @@
 
 <header>
   <div class="kicker"><i></i> Next Level UI · an agent skill</div>
-  <h1>Five fixes that make an AI-built UI look <em>designed</em></h1>
-  <p>Design the whole product as one HTML file. Models are trained overwhelmingly on HTML and CSS — port to Flutter, React or native after the pixels are right.</p>
+  <h1>One screen, designed <em>twice</em></h1>
+  <p>Left is what an AI ships by default. Right is the same data after the rules — two bands instead of five, so the records are in view on a phone. Design in HTML, then port to Flutter, React or native.</p>
 </header>
 
-<div class="grid">
-  <div class="cell"><img src="../screenshots/pair-toolbar.png" alt="A phone toolbar with five stacked rows, versus two bands"></div>
-  <div class="cell"><img src="../screenshots/pair-form.png" alt="A create form inline above the list, versus the same form in a sheet"></div>
-  <div class="cell"><img src="../screenshots/pair-cards.png" alt="White bordered boxes in boxes, versus cards on a muted surface with hairline rows"></div>
-  <div class="cell"><img src="../screenshots/pair-pickers.png" alt="A wall of twelve filter chips, versus one searchable picker"></div>
+<div class="stage">
+  <img src="../screenshots/pair-toolbar.png" alt="Left: a phone toolbar with five stacked rows. Right: two bands, search and one filter trigger.">
 </div>
 
 <footer>
-  <span><b>github.com/Kudomo-Abasi/next-level-ui</b> — free, MIT, with all before/after galleries</span>
+  <span><b>github.com/Kudomo-Abasi/next-level-ui</b> — free, MIT, with the full gallery</span>
   <span class="tag">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
     Claude Code · Cursor · any SKILL.md agent
