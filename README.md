@@ -12,8 +12,8 @@ Most AI-generated UIs fail for the same reasons. This repo names those reasons a
 
 ## Why HTML first
 
+- **It is the language models know best.** Training data is overwhelmingly HTML and CSS; there is far less Flutter, SwiftUI or React Native code. Ask for a screen directly in a framework and you get weaker output — design in HTML and the model is on its strongest ground.
 - **You see it immediately.** A layout change is one CSS edit, not a Gradle or Metro cycle. Ten variants before lunch.
-- **Models are strongest here.** No imports, no state wiring, no type errors — just the thing you are judging.
 - **It is the review surface.** Stakeholders approve the actual look, not a description of it. No porting before approval.
 - **It is framework-agnostic.** The same gallery ports to Flutter, React, React Native, SwiftUI or a static site. Only the port step changes.
 

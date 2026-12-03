@@ -19,10 +19,12 @@ analytics workspace — each one HTML gallery first, framework second.
 
 ## Why HTML first
 
+- **It is the language models know best.** Training data is overwhelmingly HTML
+  and CSS; there is far less Flutter, SwiftUI or React Native code. Designing
+  directly in a framework means working on the model's weakest ground — design in
+  HTML and the same model writes a better screen.
 - **You can see it now.** A design decision costs one keystroke, not a Gradle or
   Metro cycle. Ten variants before lunch instead of after.
-- **Models write better CSS than widget trees.** No imports, no state plumbing,
-  no type errors — just the layout you are judging.
 - **The gallery is the review surface.** Clients, teammates and your future self
   review the actual look, not a description of it. Iterate until approved, then
   port once.
