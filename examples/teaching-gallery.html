@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five UI fixes, before and after — HTML gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#f2f5f2; --card:#ffffff;
+    --ink:#14201a; --body:#51605a; --muted:#6b7a73; --faint:#8d9a94;
+    --line:#e4e9e5; --line-strong:#d6ded8;
+    --accent:#17563B; --accent-dark:#0e3d28; --accent-soft:#e6f0e8; --accent-ink:#0f422c;
+    --lime:#c6f05a; --lime-ink:#37520f;
+    --clay:#b4573a; --clay-soft:#fbe9e1; --clay-ink:#7c3722;
+    --sky:#3a6784; --sky-soft:#e5eff6;
+    --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;
+    --shadow:0 1px 2px rgba(11,21,16,.04),0 10px 28px rgba(11,21,16,.05);
+    --shadow-lg:0 2px 4px rgba(11,21,16,.05),0 20px 44px rgba(11,21,16,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1000px 480px at 92% -6%,#e8f6cf 0%,rgba(232,246,207,0) 60%),
+      radial-gradient(820px 480px at -4% 104%,#dcebdd 0%,rgba(220,235,221,0) 56%),
+      #eceeed;
+    color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  }
+  svg{display:block}
+  .i{width:18px;height:18px;flex:none}
+  .field .i{width:16px;height:16px;color:var(--faint)}
+  .clip .i{width:15px;height:15px;color:var(--muted)}
+  .nav .i{width:21px;height:21px}
+  .chev.i{width:15px;height:15px;color:var(--faint)}
+  .check.i{width:16px;height:16px;color:var(--accent)}
+  button{font-family:inherit;color:inherit}
+
+  /* gallery chrome */
+  .page-head{max-width:1120px;margin:0 auto;padding:56px 32px 8px}
+  .kicker{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lime-ink)}
+  .page-head h1{font-size:38px;font-weight:600;line-height:1.08;letter-spacing:-.03em;margin-top:12px;max-width:22ch}
+  .page-head p{font-size:14px;color:var(--muted);margin-top:12px;max-width:64ch;line-height:1.55}
+  .page-head .rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+  .page-head .rules span{font-size:11px;color:var(--body);background:#fff;border:1px solid var(--line-strong);padding:5px 10px;border-radius:999px}
+
+  main{max-width:1120px;margin:0 auto;padding:26px 32px 96px}
+  .lesson{margin-top:56px}
+  .lesson-head{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid var(--line-strong);padding-bottom:12px}
+  .lesson-head .num{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--faint)}
+  .lesson-head h2{font-size:17px;font-weight:600;letter-spacing:-.02em}
+  .lesson-head p{font-size:13px;color:var(--muted);margin-left:auto;max-width:46ch;text-align:right}
+  .pair{display:flex;flex-wrap:wrap;gap:44px 28px;margin-top:26px}
+  figure.shot{width:390px;max-width:100%}
+  figcaption{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;padding-left:2px}
+  figcaption b{font-size:13px;font-weight:600}
+  figcaption .tag{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:5px}
+  .tag.before{background:var(--clay-soft);color:var(--clay-ink)}
+  .tag.after{background:var(--accent-soft);color:var(--accent-ink)}
+  figcaption span.why{font-size:11.5px;color:var(--faint)}
+
+  /* the phone */
+  .phone{
+    width:390px;height:844px;background:#fff;border:1px solid var(--line-strong);border-radius:30px;
+    overflow:hidden;box-shadow:var(--shadow-lg);position:relative;display:flex;flex-direction:column;
+  }
+  .phone.dim::after{content:"";position:absolute;inset:0;background:rgba(20,32,26,.38);z-index:5}
+  .statusbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:12px;font-weight:600;color:var(--ink)}
+  .statusbar .dots{display:flex;gap:3px;align-items:center}
+  .statusbar .dots i{display:block;width:4px;height:4px;border-radius:50%;background:var(--ink);opacity:.55}
+  .body{flex:1;display:flex;flex-direction:column;min-height:0}
+  .scroll{flex:1;overflow:hidden}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;gap:10px;padding:6px 16px 10px;min-height:52px;flex:none}
+  .topbar .grow{flex:1;min-width:0}
+  .topbar h1{font-size:18px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+  .topbar .sub{display:block;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:2px}
+  .iconbtn{width:34px;height:34px;border-radius:11px;border:1px solid transparent;background:transparent;color:var(--body);display:grid;place-items:center;flex:none}
+  .iconbtn.boxed{border-color:var(--line-strong);background:#fff}
+  .iconbtn svg{width:18px;height:18px}
+
+  /* generic */
+  .pad{padding:0 16px}
+  .stack{display:flex;flex-direction:column;gap:12px;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .card.flush{overflow:hidden}
+  .row{display:flex;align-items:center;gap:12px;padding:13px 14px;min-width:0}
+  .row + .row{border-top:1px solid var(--line)}
+  .row .who{flex:1;min-width:0}
+  .row .who b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .who small{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink);font-size:12.5px;font-weight:600}
+  .av.sky{background:var(--sky-soft);color:var(--sky)}
+  .av.clay{background:var(--clay-soft);color:var(--clay-ink)}
+  .pill{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;font-size:10.5px;font-weight:600;background:#eff4ec;color:var(--muted);white-space:nowrap;flex:none}
+  .pill.accent{background:var(--accent-soft);color:var(--accent-ink)}
+  .pill.clay{background:var(--clay-soft);color:var(--clay-ink)}
+  .chev{color:var(--faint);flex:none;width:15px;height:15px}
+  .section-label{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:0 2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;color:var(--body);font-size:14px;font-weight:600;white-space:nowrap}
+  .btn svg{width:16px;height:16px}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+  .btn.lime{background:var(--lime);border-color:#b6e248;color:var(--lime-ink)}
+  .btn.block{display:flex;width:100%}
+  .field{display:flex;align-items:center;gap:9px;height:42px;padding:0 12px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;font-size:13.5px;color:var(--faint)}
+  .field svg{width:16px;height:16px;color:var(--faint);flex:none}
+  .nav{flex:none;display:flex;justify-content:space-around;padding:10px 8px 22px;border-top:1px solid var(--line);background:#fff}
+  .nav span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:600;color:var(--faint)}
+  .nav span svg{width:21px;height:21px}
+  .nav span.on{color:var(--accent)}
+
+  /* ───────── before-only furniture ───────── */
+  .bad .band{padding:0 14px 9px}
+  .bad .band .clip{display:flex;align-items:center;gap:8px;height:40px;border:1px solid var(--line-strong);border-radius:9px;padding:0 11px;font-size:13px;color:var(--body);background:#fff}
+  .bad .band .clip svg{width:15px;height:15px;color:var(--muted)}
+  .bad .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .bad .chips span{font-size:11px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--body)}
+  .bad .box{border:1px solid var(--line-strong);border-radius:10px;padding:15px;background:#fff}
+  .bad .box + .box{margin-top:12px}
+  .bad .box h3{font-size:13.5px;font-weight:600;margin-bottom:4px}
+  .bad .box p{font-size:12px;color:var(--muted);line-height:1.5}
+  .bad .box .inner{border:1px solid var(--line-strong);border-radius:8px;padding:10px;margin-top:10px;font-size:12px;color:var(--muted)}
+  .bad .formcard{padding:14px;border:1px solid var(--line-strong);border-radius:12px;background:#fff;display:flex;flex-direction:column;gap:9px}
+  .bad .formcard .lbl{font-size:11px;font-weight:600;color:var(--muted)}
+  .bad .formcard .inp{height:38px;border:1px solid var(--line-strong);border-radius:8px;background:#fbfcfb}
+  .bad .heading{font-size:13px;font-weight:600;margin-bottom:8px}
+
+  /* ───────── after-only bits ───────── */
+  .toolbar{display:flex;align-items:center;gap:8px;padding:0 16px 12px;flex:none}
+  .toolbar .field{flex:1;min-width:0}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px 9px}
+  .card-head h2{font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+  .link{font-size:12px;font-weight:600;color:var(--accent)}
+  .tabs{display:flex;gap:18px;padding:2px 16px 0;border-bottom:1px solid var(--line);flex:none}
+  .tabs span{font-size:12.5px;font-weight:600;color:var(--faint);padding:9px 0 10px;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tabs span.on{color:var(--ink);border-color:var(--accent)}
+  .sheetwrap{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:flex-end}
+  .sheet{background:#fff;border-radius:22px 22px 0 0;padding:8px 16px 26px;box-shadow:0 -12px 40px rgba(20,32,26,.18)}
+  .sheet .grab{width:38px;height:4px;border-radius:999px;background:var(--line-strong);margin:0 auto 14px}
+  .sheet .shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .sheet .shead h2{font-size:15px;font-weight:600;letter-spacing:-.02em}
+  .sheet .form{display:flex;flex-direction:column;gap:10px}
+  .sheet .form .lbl{font-size:11px;font-weight:600;color:var(--muted)}
+  .sheet .form .inp{height:42px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;display:flex;align-items:center;padding:0 12px;font-size:13.5px;color:var(--faint)}
+  .meter{height:5px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:8px}
+  .meter i{display:block;height:100%;width:64%;background:var(--accent)}
+  .kv{display:flex;justify-content:space-between;font-size:12.5px;padding:9px 0}
+  .kv + .kv{border-top:1px solid var(--line)}
+  .kv b{font-weight:600}
+  .kv span{color:var(--muted)}
+  .empty{padding:34px 20px;text-align:center;color:var(--muted)}
+  .empty .ico{width:46px;height:46px;border-radius:14px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;margin:0 auto 12px}
+  .empty .ico svg{width:22px;height:22px}
+  .empty b{display:block;font-size:14px;color:var(--ink);margin-bottom:4px}
+  .empty p{font-size:12.5px;line-height:1.5}
+  .pick{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 13px;border:1px solid var(--line-strong);border-radius:11px;font-size:13.5px;font-weight:500}
+  .pick svg{width:15px;height:15px;color:var(--faint)}
+  .opts{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .opts .row{padding:12px 14px}
+  .opts .row.on{background:var(--accent-soft)}
+  .opts .check{margin-left:auto;color:var(--accent);width:16px;height:16px}
+  @media (max-width:480px){ .page-head h1{font-size:30px} .lesson-head{flex-wrap:wrap} .lesson-head p{margin-left:0;text-align:left;max-width:none} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.35-3.35"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.1" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2.1" fill="currentColor" stroke="none"/><circle cx="8" cy="18" r="2.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.6V21h14V9.6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="14.5" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 21c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.4"/><path d="M3.5 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16.5 4.8a3.4 3.4 0 0 1 0 6.5M18.5 14.4c1.9.8 3 2.6 3 5.6"/></symbol>
+</svg>
+
+<header class="page-head">
+  <div class="kicker">before / after · one HTML file</div>
+  <h1>Five UI fixes you can see in one glance</h1>
+  <p>Each pair is the same screen twice: the version that ships by default, and the version after the rules are applied. No JavaScript, no build step — this page is the design document.</p>
+  <div class="rules">
+    <span>two bands, not five</span>
+    <span>forms leave the list</span>
+    <span>cards on muted ground</span>
+    <span>tabs for contexts</span>
+    <span>searchable pickers</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ═══════════════ 01 · toolbar ═══════════════ -->
+  <section class="lesson">
+    <div class="lesson-head">
+      <span class="num">01</span>
+      <h2>A phone toolbar is one band</h2>
+      <p>Five stacked rows of furniture push the first record 380px down. Two bands put it in view.</p>
+    </div>
+    <div class="pair">
+
+      <figure class="shot">
+        <figcaption><span class="tag before">Before</span><b>Five bands</b><span class="why">what the desktop header became</span></figcaption>
+        <div class="phone bad">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="body">
+            <div class="topbar">
+              <div class="grow"><h1>Transactions</h1><span class="sub">March · 84 records</span></div>
+              <span class="iconbtn boxed" aria-label="Filter"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="iconbtn boxed" aria-label="More"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></span>
+            </div>
+            <div class="band"><div class="clip"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Search transactions</span></div></div>
+            <div class="band"><div class="clip"><svg class="i" aria-hidden="true"><use href="#i-chev-down"/></svg><span>March 2026</span></div></div>
+            <div class="band"><div class="clip"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg><span>Import from bank</span></div></div>
+            <div class="band"><div class="chips"><span>All accounts</span><span>Checking</span><span>Savings</span><span>Credit</span></div></div>
+            <div class="scroll" style="padding:0 14px">
+              <div class="card flush">
+                <div class="row"><div class="av">MC</div><div class="who"><b>Metro Coffee</b><small>Food · today</small></div><span class="pill">-€4.20</span></div>
+                <div class="row"><div class="av sky">AS</div><div class="who"><b>Allstate Rent</b><small>Housing · 1 Mar</small></div><span class="pill">-€980.00</span></div>
+                <div class="row"><div class="av clay">SP</div><div class="who"><b>Spotify</b><small>Subscription · 1 Mar</small></div><span class="pill">-€10.99</span></div>
+              </div>
+            </div>
+            <div class="nav"><span class="on"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</span><span><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg>Activity</span><span><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg>Budgets</span><span><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Account</span></div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="shot">
+        <figcaption><span class="tag after">After</span><b>Two bands</b><span class="why">search + one filter trigger</span></figcaption>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="body">
+            <div class="topbar">
+              <div class="grow"><h1>Transactions</h1><span class="sub">March · 84 records</span></div>
+              <span class="iconbtn boxed" aria-label="New"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span>
+            </div>
+            <div class="toolbar">
+              <div class="field" style="height:40px"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Search</span></div>
+              <span class="iconbtn boxed" style="width:40px;height:40px" aria-label="Filters"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span>
+            </div>
+            <div class="scroll" style="padding:0 14px">
+              <div class="card flush">
+                <div class="row"><div class="av">MC</div><div class="who"><b>Metro Coffee</b><small>Food · today</small></div><span class="pill">-€4.20</span></div>
+                <div class="row"><div class="av sky">AS</div><div class="who"><b>Allstate Rent</b><small>Housing · 1 Mar</small></div><span class="pill">-€980.00</span></div>
+                <div class="row"><div class="av clay">SP</div><div class="who"><b>Spotify</b><small>Subscription · 1 Mar</small></div><span class="pill">-€10.99</span></div>
+                <div class="row"><div class="av">GS</div><div class="who"><b>Green Grocer</b><small>Food · 28 Feb</small></div><span class="pill">-€36.40</span></div>
+                <div class="row"><div class="av sky">TR</div><div class="who"><b>Trainline</b><small>Travel · 27 Feb</small></div><span class="pill">-€22.00</span></div>
+                <div class="row"><div class="av">PH</div><div class="who"><b>Pharmacy</b><small>Health · 26 Feb</small></div><span class="pill">-€8.70</span></div>
+              </div>
+            </div>
+            <div class="nav"><span class="on"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</span><span><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg>Activity</span><span><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg>Budgets</span><span><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Account</span></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 02 · form ═══════════════ -->
+  <section class="lesson">
+    <div class="lesson-head">
+      <span class="num">02</span>
+      <h2>A form never sits inline on the list it feeds</h2>
+      <p>The create form holds the top of the screen for the one visitor in ten who came to add something.</p>
+    </div>
+    <div class="pair">
+
+      <figure class="shot">
+        <figcaption><span class="tag before">Before</span><b>Form on top of the list</b><span class="why">records start below the fold</span></figcaption>
+        <div class="phone bad">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="body">
+            <div class="topbar"><div class="grow"><h1>Projects</h1><span class="sub">6 active</span></div></div>
+            <div class="pad">
+              <div class="formcard">
+                <span class="lbl">Project name</span><div class="inp"></div>
+                <span class="lbl">Client</span><div class="inp"></div>
+                <div style="display:flex;gap:8px;margin-top:2px"><span class="btn" style="flex:1;min-height:38px;font-size:13px">Cancel</span><span class="btn primary" style="flex:1;min-height:38px;font-size:13px">Create</span></div>
+              </div>
+            </div>
+            <div class="pad" style="margin-top:14px"><div class="section-label">All projects</div></div>
+            <div class="scroll" style="padding:8px 14px 0">
+              <div class="card flush">
+                <div class="row"><div class="av">HB</div><div class="who"><b>Harbour rebrand</b><small>Northwind · 12 tasks</small></div></div>
+                <div class="row"><div class="av sky">AP</div><div class="who"><b>App launch</b><small>Kite · 8 tasks</small></div></div>
+                <div class="row"><div class="av clay">RW</div><div class="who"><b>Roadmap</b><small>Internal · 3 tasks</small></div></div>
+              </div>
+            </div>
+            <div class="nav"><span class="on"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Projects</span><span><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Time</span><span><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Team</span></div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="shot">
+        <figcaption><span class="tag after">After</span><b>“＋” opens a sheet</b><span class="why">the list stays the page</span></figcaption>
+        <div class="phone dim">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="body">
+            <div class="topbar">
+              <div class="grow"><h1>Projects</h1><span class="sub">6 active</span></div>
+              <span class="iconbtn boxed" aria-label="New"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span>
+            </div>
+            <div class="toolbar"><div class="field" style="height:40px"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Search</span></div><span class="iconbtn boxed" style="width:40px;height:40px" aria-label="Filters"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span></div>
+            <div class="scroll" style="padding:0 14px">
+              <div class="card flush">
+                <div class="row"><div class="av">HB</div><div class="who"><b>Harbour rebrand</b><small>Northwind · 12 tasks</small></div><svg class="chev i" aria-hidden="true"><use href="#i-chev"/></svg></div>
+                <div class="row"><div class="av sky">AP</div><div class="who"><b>App launch</b><small>Kite · 8 tasks</small></div><svg class="chev i" aria-hidden="true"><use href="#i-chev"/></svg></div>
+                <div class="row"><div class="av clay">RW</div><div class="who"><b>Roadmap</b><small>Internal · 3 tasks</small></div><svg class="chev i" aria-hidden="true"><use href="#i-chev"/></svg></div>
+                <div class="row"><div class="av">FI</div><div class="who"><b>Finance polish</b><small>Ledger · 5 tasks</small></div><svg class="chev i" aria-hidden="true"><use href="#i-chev"/></svg></div>
+              </div>
+            </div>
+          </div>
+          <div class="sheetwrap">
+            <div class="sheet">
+              <div class="grab"></div>
+              <div class="shead"><h2>New project</h2><span class="iconbtn" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></span></div>
+              <div class="form">
+                <span class="lbl">Project name</span><div class="inp">Harbour rebrand</div>
+                <span class="lbl">Client</span><div class="inp" style="justify-content:space-between"><span>Choose a client</span><svg class="i" aria-hidden="true"><use href="#i-chev-down"/></svg></div>
+                <span class="btn primary block" style="margin-top:4px">Create project</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 03 · cards ═══════════════ -->
+  <section class="lesson">
+    <div class="lesson-head">
+      <span class="num">03</span>
+      <h2>Cards on a muted surface, hairlines inside</h2>
+      <p>White-on-white bordered boxes all read as one list of unrelated objects. The card is the concern; the hairline is the row.</p>
+    </div>
+    <div class="pair">
+
+      <figure class="shot">
+        <figcaption><span class="tag before">Before</span><b>Boxes in boxes</b><span class="why">nothing groups anything</span></figcaption>
+        <div class="phone bad" style="background:#fff">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="body">
+            <div class="topbar"><div class="grow"><h1>Harbour rebrand</h1><span class="sub">Northwind · Due 14 Mar</span></div></div>
+            <div class="scroll" style="padding:0 14px 0">
+              <div class="box"><h3>Progress</h3><p>Content signed off. Design in review.</p>
+                <div class="inner">64% complete · 12 of 19 tasks</div>
+              </div>
+              <div class="box"><h3>Team</h3><p>Ama Owusu · lead designer<br>Tomás Ferreira · copy<br>Ines Kaya · build</p></div>
+              <div class="box"><h3>Recent activity</h3><p>Comment on Homepage v3 · 2h ago<br>File uploaded · yesterday</p></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="shot">
+        <figcaption><span class="tag after">After</span><b>One card, hairline rows</b><span class="why">3 concerns, 3 cards</span></figcaption>
+        <div class="phone" style="background:var(--ground)">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="body">
+            <div class="topbar"><div class="grow"><h1>Harbour rebrand</h1><span class="sub">Northwind · Due 14 Mar</span></div><span class="iconbtn boxed" aria-label="More"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></span></div>
+            <div class="stack" style="padding-bottom:20px">
+              <div class="card">
+                <div style="padding:14px 14px 6px;display:flex;justify-content:space-between;align-items:baseline">
+                  <span style="font-size:13px;font-weight:600">Progress</span><span style="font-size:12px;color:var(--muted)">12 of 19</span>
+                </div>
+                <div style="padding:0 14px 14px"><div class="meter"><i></i></div></div>
+              </div>
+              <div class="card flush">
+                <div class="card-head"><h2>Team</h2><span class="link">Manage</span></div>
+                <div class="row"><div class="av">AO</div><div class="who"><b>Ama Owusu</b><small>Lead designer</small></div></div>
+                <div class="row"><div class="av sky">TF</div><div class="who"><b>Tomás Ferreira</b><small>Copy</small></div></div>
+                <div class="row"><div class="av clay">IK</div><div class="who"><b>Ines Kaya</b><small>Build</small></div></div>
+              </div>
+              <div class="card flush">
+                <div class="card-head"><h2>Activity</h2><span class="link">All</span></div>
+                <div class="row"><div class="who"><b>Comment on Homepage v3</b><small>Ama · 2h ago</small></div></div>
+                <div class="row"><div class="who"><b>File uploaded</b><small>Tomás · yesterday</small></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 04 · tabs ═══════════════ -->
+  <section class="lesson">
+    <div class="lesson-head">
+      <span class="num">04</span>
+      <h2>Different contexts get tabs, not one long scroll</h2>
+      <p>People, coverage and history answer three different questions. Stacked, the reader scrolls past two answers they did not ask for.</p>
+    </div>
+    <div class="pair">
+
+      <figure class="shot">
+        <figcaption><span class="tag before">Before</span><b>Four sections, one scroll</b><span class="why">the answer is somewhere below</span></figcaption>
+        <div class="phone bad">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="body">
+            <div class="topbar"><div class="grow"><h1>East Harbour</h1><span class="sub">Region · 14 people</span></div></div>
+            <div class="scroll" style="padding:0 14px 0">
+              <div class="box"><h3>People</h3><p>Ama, Tomás, Ines, Kofi, Lena, Marcus and 8 more.</p></div>
+              <div class="box"><h3>Coverage</h3><p>92% of visits covered this quarter. Two gaps in the north.</p></div>
+              <div class="box"><h3>Dispatch</h3><p>Next dispatch Thursday, 07:00.</p></div>
+              <div class="box"><h3>History</h3><p>Edited by Ama · 12 Feb<br>Coverage updated · 4 Feb</p></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="shot">
+        <figcaption><span class="tag after">After</span><b>Tabs on the subject</b><span class="why">opens on People</span></figcaption>
+        <div class="phone" style="background:var(--ground)">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="body">
+            <div class="topbar"><div class="grow"><h1>East Harbour</h1><span class="sub">Region · 14 people</span></div><span class="iconbtn boxed" aria-label="More"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></span></div>
+            <div class="toolbar"><div class="field" style="height:38px"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Search people</span></div><span class="pill accent" style="height:38px;padding:0 12px">14</span></div>
+            <div class="tabs" style="background:#fff"><span class="on">People</span><span>Coverage</span><span>Dispatch</span><span>History</span></div>
+            <div class="scroll" style="padding:14px">
+              <div class="card flush">
+                <div class="row"><div class="av">AO</div><div class="who"><b>Ama Owusu</b><small>Lead · since 2021</small></div><svg class="chev i" aria-hidden="true"><use href="#i-chev"/></svg></div>
+                <div class="row"><div class="av sky">TF</div><div class="who"><b>Tomás Ferreira</b><small>Copy · since 2023</small></div><svg class="chev i" aria-hidden="true"><use href="#i-chev"/></svg></div>
+                <div class="row"><div class="av clay">IK</div><div class="who"><b>Ines Kaya</b><small>Build · since 2022</small></div><svg class="chev i" aria-hidden="true"><use href="#i-chev"/></svg></div>
+                <div class="row"><div class="av">KM</div><div class="who"><b>Kofi Mensah</b><small>Ops · since 2020</small></div><svg class="chev i" aria-hidden="true"><use href="#i-chev"/></svg></div>
+                <div class="row"><div class="av sky">LB</div><div class="who"><b>Lena Brandt</b><small>Design · since 2024</small></div><svg class="chev i" aria-hidden="true"><use href="#i-chev"/></svg></div>
+              </div>
+              <div style="text-align:center;padding:14px 0"><span class="link">See all 14 people</span></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 05 · pickers ═══════════════ -->
+  <section class="lesson">
+    <div class="lesson-head">
+      <span class="num">05</span>
+      <h2>Many options means one searchable picker</h2>
+      <p>A chip strip silently hides options off-screen and wraps into a wall when narrow. One trigger shows the chosen value and searches the full list.</p>
+    </div>
+    <div class="pair">
+
+      <figure class="shot">
+        <figcaption><span class="tag before">Before</span><b>Twelve chips</b><span class="why">four visible, eight hidden</span></figcaption>
+        <div class="phone bad">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="body">
+            <div class="topbar"><div class="grow"><h1>Clients</h1><span class="sub">24 accounts</span></div></div>
+            <div class="band" style="padding-bottom:12px"><div class="chips">
+              <span>All</span><span>Northwind</span><span>Kite</span><span>Ledger</span><span>Atlas</span><span>Beacon</span><span>Calder</span><span>Delta</span><span>Ember</span><span>Fable</span><span>Granite</span><span>Harbour</span>
+            </div></div>
+            <div class="scroll" style="padding:0 14px">
+              <div class="card flush">
+                <div class="row"><div class="av">NW</div><div class="who"><b>Northwind</b><small>6 projects · since 2019</small></div></div>
+                <div class="row"><div class="av sky">KT</div><div class="who"><b>Kite</b><small>2 projects · since 2024</small></div></div>
+                <div class="row"><div class="av clay">LG</div><div class="who"><b>Ledger</b><small>4 projects · since 2022</small></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="shot">
+        <figcaption><span class="tag after">After</span><b>One trigger, one search</b><span class="why">current value always visible</span></figcaption>
+        <div class="phone dim" style="background:var(--ground)">
+          <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="body">
+            <div class="topbar"><div class="grow"><h1>Clients</h1><span class="sub">24 accounts</span></div><span class="iconbtn boxed" aria-label="New"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></div>
+            <div class="scroll" style="padding:0 14px">
+              <div class="card flush">
+                <div class="row"><div class="av">NW</div><div class="who"><b>Northwind</b><small>6 projects · since 2019</small></div></div>
+                <div class="row"><div class="av sky">KT</div><div class="who"><b>Kite</b><small>2 projects · since 2024</small></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="sheetwrap">
+            <div class="sheet" style="padding-bottom:18px">
+              <div class="grab"></div>
+              <div class="shead"><h2>Filter by client</h2><span class="iconbtn" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></span></div>
+              <div class="field" style="margin-bottom:12px;height:40px"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Search 24 clients</span></div>
+              <div class="opts">
+                <div class="row on"><div class="who"><b>Northwind</b></div><svg class="check i" aria-hidden="true"><use href="#i-check"/></svg></div>
+                <div class="row"><div class="who"><b>Kite</b></div></div>
+                <div class="row"><div class="who"><b>Ledger</b></div></div>
+                <div class="row"><div class="who"><b>Atlas</b></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
