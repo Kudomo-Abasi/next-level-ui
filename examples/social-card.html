@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <title>Next Level UI — social card</title>
@@ -7,35 +7,112 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
+  /* ── card tokens ─────────────────────────────────────────── */
   :root{
-    --ink:#14201a; --body:#51605a; --muted:#6b7a73; --faint:#8d9a94;
-    --line:#dfe5e0; --accent:#17563B; --lime:#c6f05a;
+    --sheet:#ebecec; --ink:#14201a; --body:#51605a; --muted:#6b7a73;
+    --line:#dfe5e0; --accent:#17563B; --lime:#c6f05a; --kicker:#37520f;
+    --chip:#ffffff; --chip-ink:#6b7a73;
+    /* phone tokens */
+    --p-ground:#ffffff; --p-card:#ffffff; --p-ink:#14201a; --p-body:#51605a;
+    --p-muted:#6b7a73; --p-faint:#8d9a94; --p-line:#e4e9e5; --p-line2:#d6ded8;
+    --p-accent:#17563B; --p-accent-soft:#e6f0e8; --p-accent-ink:#0f422c;
+    --p-sky-soft:#e5eff6; --p-sky:#3a6784; --p-clay-soft:#fbe9e1; --p-clay-ink:#7c3722;
+    --p-pill:#eff4ec;
   }
+  html[data-theme="dark"]{
+    --sheet:#0b100d; --ink:#f1f5f1; --body:#b6c2ba; --muted:#8d9a92;
+    --line:#25302a; --accent:#7ccfa2; --kicker:#c6f05a;
+    --chip:#141b17; --chip-ink:#9daba2;
+    --p-ground:#0f1512; --p-card:#161d18; --p-ink:#eef3ee; --p-body:#b6c2ba;
+    --p-muted:#8c9992; --p-faint:#6d7a73; --p-line:#242e28; --p-line2:#313d36;
+    --p-accent:#7ccfa2; --p-accent-soft:#152720; --p-accent-ink:#a9e5c4;
+    --p-sky-soft:#14222b; --p-sky:#8fb9d6; --p-clay-soft:#2a1812; --p-clay-ink:#e7ab94;
+    --p-pill:#1a221d;
+  }
+
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1200px;height:1500px;overflow:hidden}
   body{
     font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;
-    background:#ebecec;
-    color:var(--ink);-webkit-font-smoothing:antialiased;
-    padding:34px 36px 0;display:flex;flex-direction:column;
+    background:var(--sheet);color:var(--ink);-webkit-font-smoothing:antialiased;
+    padding:38px 44px 30px;display:flex;flex-direction:column;
   }
-  header{flex:none;padding:2px 4px 0}
-  .kicker{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#37520f}
-  .kicker i{display:block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(198,240,90,.35)}
-  h1{font-size:38px;font-weight:600;line-height:1.08;letter-spacing:-.035em;margin-top:12px;max-width:24ch}
+
+  /* ── card chrome ─────────────────────────────────────────── */
+  header{flex:none;padding:0 4px}
+  .kicker{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--kicker)}
+  .kicker i{display:block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(198,240,90,.28)}
+  h1{font-size:38px;font-weight:600;line-height:1.08;letter-spacing:-.035em;margin-top:12px;max-width:26ch}
   h1 em{font-style:normal;color:var(--accent)}
-  header p{font-size:15px;color:var(--muted);margin-top:10px;max-width:74ch;line-height:1.45}
+  header p{font-size:15px;color:var(--muted);margin-top:10px;max-width:76ch;line-height:1.45}
 
-  .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:8px 0 0}
-  .stage img{display:block;width:1080px;height:auto;mix-blend-mode:normal}
+  .pair{flex:1;display:flex;align-items:center;justify-content:center;gap:44px;min-height:0}
+  figure{display:flex;flex-direction:column;align-items:center;gap:14px}
+  figcaption{display:flex;align-items:baseline;gap:8px}
+  figcaption b{font-size:14px;font-weight:600;color:var(--ink)}
+  figcaption span{font-size:12px;color:var(--muted)}
 
-  footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 4px 22px;font-size:13px;color:var(--body)}
+  footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 4px 0;font-size:13px;color:var(--body)}
   footer b{font-weight:600;color:var(--ink)}
-  footer .tag{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  footer .tag{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--chip-ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
   footer .tag svg{width:13px;height:13px;color:var(--accent)}
+
+  /* ── the phone ───────────────────────────────────────────── */
+  .phone{
+    width:390px;height:690px;background:var(--p-ground);border:1px solid var(--p-line2);border-radius:30px;
+    overflow:hidden;display:flex;flex-direction:column;zoom:1.17;
+  }
+  .statusbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:12px;font-weight:600;color:var(--p-ink)}
+  .statusbar .dots{display:flex;gap:3px;align-items:center}
+  .statusbar .dots i{display:block;width:4px;height:4px;border-radius:50%;background:var(--p-ink);opacity:.55}
+  .body{flex:1;display:flex;flex-direction:column;min-height:0}
+  .topbar{display:flex;align-items:center;gap:10px;padding:6px 16px 10px;min-height:52px;flex:none}
+  .topbar .grow{flex:1;min-width:0}
+  .topbar h1{font-size:18px;font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:0;color:var(--p-ink);max-width:none}
+  .topbar .sub{display:block;font-size:11.5px;color:var(--p-muted);margin-top:2px}
+  .iconbtn{width:34px;height:34px;border-radius:11px;border:1px solid transparent;background:transparent;color:var(--p-body);display:grid;place-items:center;flex:none}
+  .iconbtn.boxed{border-color:var(--p-line2);background:var(--p-card)}
+  .iconbtn svg{width:18px;height:18px}
+  .i{width:18px;height:18px;flex:none}
+  .field{display:flex;align-items:center;gap:9px;height:40px;padding:0 12px;border:1px solid var(--p-line2);border-radius:10px;background:var(--p-card);font-size:13.5px;color:var(--p-faint)}
+  .field svg{width:16px;height:16px;color:var(--p-faint);flex:none}
+  .toolbar{display:flex;align-items:center;gap:8px;padding:0 16px 12px;flex:none}
+  .toolbar .field{flex:1;min-width:0}
+  .band{padding:0 14px 9px}
+  .band .clip{display:flex;align-items:center;gap:8px;height:40px;border:1px solid var(--p-line2);border-radius:9px;padding:0 11px;font-size:13px;color:var(--p-body);background:var(--p-card)}
+  .band .clip svg{width:15px;height:15px;color:var(--p-muted)}
+  .band .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .band .chips span{font-size:11px;padding:6px 10px;border:1px solid var(--p-line2);border-radius:8px;background:var(--p-card);color:var(--p-body)}
+  .scroll{flex:1;overflow:hidden;padding:0 14px}
+  .card{background:var(--p-card);border:1px solid var(--p-line);border-radius:12px;overflow:hidden}
+  .row{display:flex;align-items:center;gap:12px;padding:13px 14px;min-width:0}
+  .row + .row{border-top:1px solid var(--p-line)}
+  .row .who{flex:1;min-width:0}
+  .row .who b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--p-ink)}
+  .row .who small{display:block;font-size:12px;color:var(--p-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--p-accent-soft);color:var(--p-accent-ink);font-size:12.5px;font-weight:600}
+  .av.sky{background:var(--p-sky-soft);color:var(--p-sky)}
+  .av.clay{background:var(--p-clay-soft);color:var(--p-clay-ink)}
+  .pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:10.5px;font-weight:600;background:var(--p-pill);color:var(--p-muted);white-space:nowrap;flex:none}
+  .nav{flex:none;display:flex;justify-content:space-around;padding:10px 8px 22px;border-top:1px solid var(--p-line);background:var(--p-card)}
+  .nav span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:600;color:var(--p-faint)}
+  .nav span svg{width:21px;height:21px}
+  .nav span.on{color:var(--p-accent)}
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.35-3.35"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.1" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2.1" fill="currentColor" stroke="none"/><circle cx="8" cy="18" r="2.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.6V21h14V9.6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="14.5" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 21c0-4.1 3.4-7.5 7.5-7.5s7.5 3.4 7.5 7.5"/></symbol>
+</svg>
 
 <header>
   <div class="kicker"><i></i> Next Level UI · an agent skill</div>
@@ -43,8 +120,74 @@
   <p>Left is what an AI ships by default. Right is the same data after the rules — two bands instead of five, so the records are in view on a phone. Design in HTML, then port to Flutter, React or native.</p>
 </header>
 
-<div class="stage">
-  <img src="../screenshots/pair-toolbar.png" alt="Left: a phone toolbar with five stacked rows. Right: two bands, search and one filter trigger.">
+<div class="pair">
+
+  <!-- POOR -->
+  <figure>
+    <figcaption><b>Poor default</b><span>five bands of furniture</span></figcaption>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="body">
+        <div class="topbar">
+          <div class="grow"><h1>Transactions</h1><span class="sub">March · 84 records</span></div>
+          <span class="iconbtn boxed"><svg class="i"><use href="#i-sliders"/></svg></span>
+          <span class="iconbtn boxed"><svg class="i"><use href="#i-more"/></svg></span>
+        </div>
+        <div class="band"><div class="clip"><svg><use href="#i-search"/></svg><span>Search transactions</span></div></div>
+        <div class="band"><div class="clip"><svg><use href="#i-chev-down"/></svg><span>March 2026</span></div></div>
+        <div class="band"><div class="clip"><svg><use href="#i-sliders"/></svg><span>Import from bank</span></div></div>
+        <div class="band"><div class="chips"><span>All accounts</span><span>Checking</span><span>Savings</span><span>Credit</span></div></div>
+        <div class="scroll">
+          <div class="card">
+            <div class="row"><div class="av">MC</div><div class="who"><b>Metro Coffee</b><small>Food · today</small></div><span class="pill">-€4.20</span></div>
+            <div class="row"><div class="av sky">AS</div><div class="who"><b>Allstate Rent</b><small>Housing · 1 Mar</small></div><span class="pill">-€980.00</span></div>
+            <div class="row"><div class="av clay">SP</div><div class="who"><b>Spotify</b><small>Subscription · 1 Mar</small></div><span class="pill">-€10.99</span></div>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="on"><svg><use href="#i-home"/></svg>Home</span>
+          <span><svg><use href="#i-activity"/></svg>Activity</span>
+          <span><svg><use href="#i-wallet"/></svg>Budgets</span>
+          <span><svg><use href="#i-user"/></svg>Account</span>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <!-- GOOD -->
+  <figure>
+    <figcaption><b>After the rules</b><span>two bands, records in view</span></figcaption>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="body">
+        <div class="topbar">
+          <div class="grow"><h1>Transactions</h1><span class="sub">March · 84 records</span></div>
+          <span class="iconbtn boxed"><svg class="i"><use href="#i-plus"/></svg></span>
+        </div>
+        <div class="toolbar">
+          <div class="field"><svg><use href="#i-search"/></svg><span>Search</span></div>
+          <span class="iconbtn boxed" style="width:40px;height:40px"><svg class="i"><use href="#i-sliders"/></svg></span>
+        </div>
+        <div class="scroll">
+          <div class="card">
+            <div class="row"><div class="av">MC</div><div class="who"><b>Metro Coffee</b><small>Food · today</small></div><span class="pill">-€4.20</span></div>
+            <div class="row"><div class="av sky">AS</div><div class="who"><b>Allstate Rent</b><small>Housing · 1 Mar</small></div><span class="pill">-€980.00</span></div>
+            <div class="row"><div class="av clay">SP</div><div class="who"><b>Spotify</b><small>Subscription · 1 Mar</small></div><span class="pill">-€10.99</span></div>
+            <div class="row"><div class="av">GS</div><div class="who"><b>Green Grocer</b><small>Food · 28 Feb</small></div><span class="pill">-€36.40</span></div>
+            <div class="row"><div class="av sky">TR</div><div class="who"><b>Trainline</b><small>Travel · 27 Feb</small></div><span class="pill">-€22.00</span></div>
+            <div class="row"><div class="av">PH</div><div class="who"><b>Pharmacy</b><small>Health · 26 Feb</small></div><span class="pill">-€8.70</span></div>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="on"><svg><use href="#i-home"/></svg>Home</span>
+          <span><svg><use href="#i-activity"/></svg>Activity</span>
+          <span><svg><use href="#i-wallet"/></svg>Budgets</span>
+          <span><svg><use href="#i-user"/></svg>Account</span>
+        </div>
+      </div>
+    </div>
+  </figure>
+
 </div>
 
 <footer>
